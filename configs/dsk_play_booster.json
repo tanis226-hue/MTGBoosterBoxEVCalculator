@@ -1,0 +1,264 @@
+{
+    "schemaVersion": "1.0",
+    "game": "mtg",
+    "product": {
+        "setCode": "DSK",
+        "setName": "Duskmourn: House of Horror",
+        "boosterType": "play",
+        "packsPerBox": 36
+    },
+    "eligibility": {
+        "includeVariants": "all_pullable_in_play_boosters",
+        "excludeCollectorOnlyTreatments": true,
+        "excludeSpecialGuestsFrom": [
+            "wildcard",
+            "foil_any"
+        ]
+    },
+    "slots": [
+        {
+            "id": "common_fixed",
+            "count": 6,
+            "pool": {
+                "type": "set_commons",
+                "setCode": "DSK",
+                "notes": [
+                    "81 commons in main set appear in this slot.",
+                    "2 of those commons have Lurking Evil versions which appear 1 in 4 times you see that common."
+                ],
+                "variantRules": [
+                    {
+                        "appliesTo": {
+                            "treatment": "lurking_evil",
+                            "rarity": "common"
+                        },
+                        "probabilityWhenCardIsOneOfThose2": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "id": "common_extra",
+            "count": 1,
+            "probability": 0.5,
+            "pool": {
+                "type": "set_commons",
+                "setCode": "DSK"
+            },
+            "notes": [
+                "Modeled from Wizards' '6-7 commons' as a 50% extra common. Replace with empirical distribution if you gather data."
+            ]
+        },
+        {
+            "id": "special_guest_replace_common",
+            "count": 1,
+            "probability": 0.015625,
+            "replacesOneFrom": [
+                "common_fixed",
+                "common_extra"
+            ],
+            "pool": {
+                "type": "special_guests",
+                "setCode": "SPG",
+                "notes": [
+                    "One of 10 Special Guests (non-foil) replaces a common in 1 in 64 Play Boosters.",
+                    "Special Guests are not in wildcard or traditional foil slots."
+                ]
+            }
+        },
+        {
+            "id": "uncommon",
+            "count": 3,
+            "pool": {
+                "type": "set_uncommons",
+                "setCode": "DSK",
+                "notes": [
+                    "100 uncommons in main set appear in this slot.",
+                    "4 uncommons have Lurking Evil versions; 4 have Paranormal Frame versions.",
+                    "Each shows up 1 in 4 times you see that uncommon."
+                ],
+                "variantRules": [
+                    {
+                        "appliesTo": {
+                            "treatment": "lurking_evil",
+                            "rarity": "uncommon",
+                            "subsetSize": 4
+                        },
+                        "probabilityWhenCardIsInSubset": 0.25
+                    },
+                    {
+                        "appliesTo": {
+                            "treatment": "paranormal_frame",
+                            "rarity": "uncommon",
+                            "subsetSize": 4
+                        },
+                        "probabilityWhenCardIsInSubset": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "id": "rare_or_mythic",
+            "count": 1,
+            "pool": {
+                "type": "weighted_union",
+                "weights": [
+                    {
+                        "weight": 0.750,
+                        "pool": {
+                            "type": "set_rares_main",
+                            "setCode": "DSK",
+                            "count": 60
+                        }
+                    },
+                    {
+                        "weight": 0.126,
+                        "pool": {
+                            "type": "set_mythics_main",
+                            "setCode": "DSK",
+                            "count": 20
+                        }
+                    },
+                    {
+                        "weight": 0.082,
+                        "pool": {
+                            "type": "booster_fun_rares",
+                            "setCode": "DSK",
+                            "count": 46,
+                            "notes": [
+                                "Includes borderless Rooms/lands/planeswalker, paranormal frame, mirror monster, double exposure."
+                            ]
+                        }
+                    },
+                    {
+                        "weight": 0.014,
+                        "pool": {
+                            "type": "booster_fun_mythics",
+                            "setCode": "DSK",
+                            "count": 16,
+                            "notes": [
+                                "Includes borderless Rooms/planeswalker and other listed Booster Fun mythics."
+                            ]
+                        }
+                    },
+                    {
+                        "weight": 0.025,
+                        "pool": {
+                            "type": "lurking_evil_rares",
+                            "setCode": "DSK",
+                            "count": 7
+                        }
+                    },
+                    {
+                        "weight": 0.003,
+                        "pool": {
+                            "type": "lurking_evil_mythics",
+                            "setCode": "DSK",
+                            "count": 2
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "id": "wildcard",
+            "count": 1,
+            "pool": {
+                "type": "any_rarity_same_as",
+                "referenceSlots": [
+                    "common_fixed",
+                    "common_extra",
+                    "uncommon",
+                    "rare_or_mythic"
+                ],
+                "includesBoosterFun": true
+            }
+        },
+        {
+            "id": "foil_any",
+            "count": 1,
+            "pool": {
+                "type": "same_as_slot",
+                "referenceSlot": "wildcard",
+                "finish": "traditional_foil"
+            }
+        },
+        {
+            "id": "land",
+            "count": 1,
+            "pool": {
+                "type": "weighted_union",
+                "weights": [
+                    {
+                        "weight": 0.133,
+                        "pool": {
+                            "type": "full_art_manor_basics",
+                            "setCode": "DSK",
+                            "finish": "nonfoil",
+                            "count": 5
+                        }
+                    },
+                    {
+                        "weight": 0.033,
+                        "pool": {
+                            "type": "full_art_manor_basics",
+                            "setCode": "DSK",
+                            "finish": "traditional_foil",
+                            "count": 5
+                        }
+                    },
+                    {
+                        "weight": 0.267,
+                        "pool": {
+                            "type": "regular_basic_lands",
+                            "setCode": "DSK",
+                            "finish": "nonfoil",
+                            "count": 10
+                        }
+                    },
+                    {
+                        "weight": 0.067,
+                        "pool": {
+                            "type": "regular_basic_lands",
+                            "setCode": "DSK",
+                            "finish": "traditional_foil",
+                            "count": 10
+                        }
+                    },
+                    {
+                        "weight": 0.400,
+                        "pool": {
+                            "type": "common_dual_lands",
+                            "setCode": "DSK",
+                            "finish": "nonfoil",
+                            "count": 10
+                        }
+                    },
+                    {
+                        "weight": 0.100,
+                        "pool": {
+                            "type": "common_dual_lands",
+                            "setCode": "DSK",
+                            "finish": "traditional_foil",
+                            "count": 10
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "id": "token_or_art",
+            "count": 1,
+            "pool": {
+                "type": "token_or_art"
+            },
+            "valueContribution": "ignore"
+        }
+    ],
+    "sources": {
+        "slotOdds": "Wizards Collecting Duskmourn article",
+        "notes": [
+            "If a card exists in multiple treatments, Wizards notes drop rates are adjusted so the card appears as often as others of the same rarity; treat this as 'uniform-by-card within rarity' unless you encode treatment-level sheets."
+        ]
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "setCode": "DSK",
+    "notes": [
+        "Put Scryfall IDs here for subsets that need explicit membership.",
+        "You can find Scryfall IDs on each card page or via the API.",
+        "Use src/catalog/resolve_ids.py to convert card names to IDs."
+    ],
+    "specialGuests": {
+        "setCode": "SPG",
+        "scryfallIds": []
+    },
+    "lurkingEvil": {
+        "rares": [],
+        "mythics": [],
+        "commons": [],
+        "uncommons": []
+    },
+    "boosterFun": {
+        "rares": [],
+        "mythics": [],
+        "uncommons": [],
+        "commons": []
+    },
+    "lands": {
+        "fullArtManorBasics": [],
+        "commonDualLands": []
+    },
+    "excludeCollectorOnly": {
+        "scryfallIds": []
+    }
+}
